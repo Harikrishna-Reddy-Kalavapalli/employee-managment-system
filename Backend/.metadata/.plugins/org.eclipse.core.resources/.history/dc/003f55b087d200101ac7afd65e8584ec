@@ -1,0 +1,37 @@
+package com.anji.www.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.GetMapping;
+
+import com.anji.www.exception.ResourceNotFoundException;
+import com.anji.www.model.Employee;
+import com.anji.www.repo.EmployeeRepository;
+
+@Service
+public class EmployeeService 
+{
+	@Autowired
+	EmployeeRepository employeeRepository;
+	public Employee addEmployee(Employee employee)
+	{
+		return employeeRepository.save(employee);
+	}
+	
+	
+	public List<Employee> getAll()
+	{
+		return employeeRepository.findAll();
+	}
+	
+	public Employee getById(Long id)
+	{
+		return employeeRepository.findById(id).orElseThrow(()-> new ResourceNotFoundException("Id Not Found"));
+
+	}
+
+
+	
+}

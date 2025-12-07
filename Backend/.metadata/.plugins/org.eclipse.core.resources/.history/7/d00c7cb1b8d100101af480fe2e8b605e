@@ -1,0 +1,5 @@
+package com.anji.www.model;
+
+public class Department {
+
+}

@@ -1,0 +1,5 @@
+package com.anji.www.repo;
+
+public interface UserRepository {
+
+}

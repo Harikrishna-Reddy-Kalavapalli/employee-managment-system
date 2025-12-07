@@ -1,0 +1,20 @@
+package com.anji.www.repo;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.stereotype.Repository;
+
+import com.anji.www.model.Employee;
+
+import jakarta.transaction.Transactional;
+
+@Repository
+public interface EmployeeRepository extends JpaRepository<Employee,Long>
+{
+	@Modifying
+	@Transactional
+	@Query(value = "SET @count = 0; UPDATE employee SET id = (@count := @count + 1) ORDER BY id;", nativeQuery = true)
+	void reorderIds();
+
+}

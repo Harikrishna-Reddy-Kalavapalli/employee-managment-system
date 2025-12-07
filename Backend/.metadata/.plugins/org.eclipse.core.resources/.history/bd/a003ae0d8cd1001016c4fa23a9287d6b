@@ -1,0 +1,9 @@
+spring.application.name=emp-login
+server.port=6060
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+spring.datasource.url=jdbc:mysql://localhost:3306/employee_managment_system
+spring.datasource.username=root
+spring.datasource.password=root
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.database-platform= org.hibernate.dialect.MySQLDialect // this tells hybernate while generating queries use mysql sql
+spring.jpa.show-sql=true
